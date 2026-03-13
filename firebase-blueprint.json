@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "A blog post",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the post" },
+        "slug": { "type": "string", "description": "URL slug" },
+        "excerpt": { "type": "string", "description": "Short excerpt" },
+        "content": { "type": "string", "description": "Full content" },
+        "coverImageUrl": { "type": "string", "description": "Cover image URL" },
+        "category": { "type": "string", "description": "Category name" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Tags" },
+        "publishedAt": { "type": "string", "format": "date-time", "description": "Publish date" },
+        "readTime": { "type": "number", "description": "Estimated read time in minutes" },
+        "viewCount": { "type": "number", "description": "Number of views" },
+        "isFeatured": { "type": "boolean", "description": "Whether the post is featured" },
+        "status": { "type": "string", "enum": ["published", "draft"], "description": "Post status" }
+      },
+      "required": ["title", "slug", "content", "status"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A blog post comment",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "ID of the post" },
+        "authorName": { "type": "string", "description": "Author's display name" },
+        "authorPhoto": { "type": "string", "description": "Author's photo URL" },
+        "authorUid": { "type": "string", "description": "Author's user ID" },
+        "content": { "type": "string", "description": "Comment text" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["postId", "authorName", "authorUid", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Blog posts collection"
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments collection"
+    }
+  }
+}
